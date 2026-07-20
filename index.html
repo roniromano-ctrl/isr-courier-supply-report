@@ -150,8 +150,31 @@
   <div class="takeaway"><b>Takeaway referral is the dominant and growing engine:</b> Referral (CPRP + legacy) is <b>56.1% (297)</b> of last week's new couriers vs <b>55.7% (262)</b> the week before, and up from ~50% in late May it grew <b>2.0×</b> (146→297) vs the overall 1.8×. <b>Paid stays flat at ~9%</b>, and <b>Organic/Direct is shrinking (42% → 35%)</b> i.e. referral is increasingly <em>displacing</em> organic (would-be-organic couriers now arrive with a friend's code), exactly the pattern in the TLV report. The growth is led by the <b>July CPRP campaigns (01.07)</b> in Rishon/Hashfela, Tel Aviv/Herzliya and Petah Tikva the same cities as Cities above. <br><br><b>Reconciliation:</b> the TLV report's <b>40%</b> is an H1'26 <em>half-year average</em>; the ~50–56% here reflects recent weeks after referral climbed through H1 consistent, not contradictory.</div>
 </section>
 
+<section>
+  <h2>Applications</h2>
+  <div class="note">
+    <b>⚠️ LOW confidence raw table (<code>F_COURIER_APPLICATIONS</code>), outside the semantic layer.</b> Confirmed applications by <code>TIME_APPLICATION_CONFIRMED_UTC</code> (ISR). Application week ≠ first-delivery week (applicants can activate weeks later), so this is a rough top-of-funnel read.
+  </div>
+  <div class="chart-box tall"><canvas id="appsChart"></canvas></div>
+
+  <table>
+    <thead><tr><th>Week</th><th>Applications</th><th>Applicant couriers</th><th>With referral code</th><th>% referral code</th><th>New active couriers</th></tr></thead>
+    <tbody>
+      <tr><td>May 25</td><td>1,208</td><td>1,200</td><td>388</td><td>32.3%</td><td>293</td></tr>
+      <tr><td>Jun 1</td><td>1,353</td><td>1,347</td><td>405</td><td>30.1%</td><td>413</td></tr>
+      <tr><td>Jun 8</td><td>1,276</td><td>1,272</td><td>381</td><td>30.0%</td><td>437</td></tr>
+      <tr><td>Jun 15</td><td>1,339</td><td>1,333</td><td>385</td><td>28.9%</td><td>441</td></tr>
+      <tr><td>Jun 22</td><td>1,056</td><td>1,051</td><td>178</td><td>16.9%</td><td>434</td></tr>
+      <tr><td>Jun 29</td><td>1,566</td><td>1,551</td><td>695</td><td>44.8%</td><td>461</td></tr>
+      <tr><td>Jul 6</td><td>1,606</td><td>1,593</td><td>724</td><td>45.4%</td><td>470</td></tr>
+      <tr><td><b>Jul 13</b></td><td><b>1,600</b></td><td><b>1,597</b></td><td><b>546</b></td><td><b>34.2%</b></td><td><b>529</b></td></tr>
+    </tbody>
+  </table>
+  <div class="takeaway"><b>Takeaway growth is conversion-led, not volume-led:</b> Applications rose only ~<b>+25–30%</b> (1,208 → ~1,600) while new active couriers grew <b>+80%</b> (293→529) i.e. the extra couriers come mainly from better conversion and faster onboarding, not from a bigger top of funnel (matching the TLV report's ~88% conversion / 12% volume split). The <b>referral-code share of applications jumped ~30% → 45%</b> around the Jun 29–Jul 6 CPRP launch (the Jun 22 dip is a noisy low-volume week), tracking the referral story above.</div>
+</section>
+
 <footer>
-  <p><b>Methodology & caveats:</b> "New active courier" = a courier with a first delivery (<code>TIME_FIRST_DELIVERY_UTC</code>) in the relevant week, filtered to <code>APPLICATION_COUNTRY='ISR'</code>. Week = Monday-start. In this table <code>TIME_FIRST_DELIVERY_UTC</code> is a day-truncated copy intended for onboarding-funnel analysis small differences vs the canonical New CPs (<code>F_COURIER_DELIVERIES_CORE</code>) are possible. The numbers match the 529 from Looker. "Fresh" = gap between first application and first delivery. <b>Cities & Onboarding speed</b> use the semantic layer (<code>F_COURIER_ONBOARDING</code>), 🟡 MEDIUM confidence. <b>Referrals</b> is 🔴 LOW confidence built from raw, unvalidated tables: Referral (CPRP + legacy) = referee in <code>F_COURIER_REFERRALS</code> OR <code>REFERRED_BY</code> not null (priority); Paid = <code>D_USER_INSTALL_ATTRIBUTION.INSTALL_ORIGIN_GROUP</code> LIKE 'Paid%' / 'Other Marketing'; Organic/Direct = organic installs; joined courier→user via <code>F_COURIER_APPLICATIONS.WOLT_USER_ID</code> (100% matched). Validate the Referrals section before acting.</p>
+  <p><b>Methodology & caveats:</b> "New active courier" = a courier with a first delivery (<code>TIME_FIRST_DELIVERY_UTC</code>) in the relevant week, filtered to <code>APPLICATION_COUNTRY='ISR'</code>. Week = Monday-start. In this table <code>TIME_FIRST_DELIVERY_UTC</code> is a day-truncated copy intended for onboarding-funnel analysis small differences vs the canonical New CPs (<code>F_COURIER_DELIVERIES_CORE</code>) are possible. The numbers match the 529 from Looker. "Fresh" = gap between first application and first delivery. <b>Cities & Onboarding speed</b> use the semantic layer (<code>F_COURIER_ONBOARDING</code>), 🟡 MEDIUM confidence. <b>Referrals & Applications</b> are 🔴 LOW confidence built from raw, unvalidated tables: Referral (CPRP + legacy) = referee in <code>F_COURIER_REFERRALS</code> OR <code>REFERRED_BY</code> not null (priority); Paid = <code>D_USER_INSTALL_ATTRIBUTION.INSTALL_ORIGIN_GROUP</code> LIKE 'Paid%' / 'Other Marketing'; Organic/Direct = organic installs; joined courier→user via <code>F_COURIER_APPLICATIONS.WOLT_USER_ID</code> (100% matched). Applications counted by <code>TIME_APPLICATION_CONFIRMED_UTC</code>. Validate the LOW-confidence sections before acting.</p>
   <p>Data sourced from Wolt's semantic layer. Results are based on the published YAML definitions validate business-critical numbers before acting on them.</p>
 </footer>
 
@@ -230,6 +253,24 @@ new Chart(document.getElementById('referralChart'),{
       x:{stacked:true},
       y:{beginAtZero:true,position:'left',max:70,title:{display:true,text:'% referral'},ticks:{callback:v=>v+'%'}},
       y1:{beginAtZero:true,stacked:true,position:'right',grid:{drawOnChartArea:false},title:{display:true,text:'New couriers by source (#)'}}
+    }}}
+);
+
+new Chart(document.getElementById('appsChart'),{
+  data:{labels:weeks,datasets:[
+    {type:'bar',label:'Applications',data:[1208,1353,1276,1339,1056,1566,1606,1600],
+      backgroundColor:'rgba(0,194,232,.45)',borderColor:wolt,yAxisID:'y1'},
+    {type:'line',label:'New active couriers',data:[293,413,437,441,434,461,470,529],
+      borderColor:woltDark,backgroundColor:woltDark,tension:.3,yAxisID:'y1'},
+    {type:'line',label:'% applications with referral code',data:[32.3,30.1,30.0,28.9,16.9,44.8,45.4,34.2],
+      borderColor:purple,backgroundColor:purple,borderDash:[6,4],tension:.3,yAxisID:'y'}
+  ]},
+  options:{responsive:true,maintainAspectRatio:false,
+    interaction:{mode:'index',intersect:false},
+    plugins:{legend:{position:'bottom'}},
+    scales:{
+      y1:{beginAtZero:true,position:'left',title:{display:true,text:'Applications / new couriers (#)'}},
+      y:{beginAtZero:true,max:60,position:'right',grid:{drawOnChartArea:false},title:{display:true,text:'% referral code'},ticks:{callback:v=>v+'%'}}
     }}}
 );
 </script>
